@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Gere senhas seguras e personalizadas.">
+  <link rel="stylesheet" href="style.css">
+  <title>Gerador de Senhas</title>
+</head>
+<body>
+
+  <main class="gerador">
+
+    <header class="gerador__cabecalho">
+      <h1>Gerador de Senhas</h1>
+      <button type="button" id="botao-tema">☀️ Modo claro</button>
+    </header>
+
+    <!-- Área de exibição da senha -->
+    <section class="gerador__resultado" aria-label="Senha gerada">
+      <label for="senha">Sua senha</label>
+      <div class="resultado__campo">
+        <input type="text" id="senha" name="senha"
+        readonly placeholder="Clique em Gerar Senha">
+        <button type="button" id="botao-copiar">
+            Copiar
+        </button>
+      </div>
+    </section>
+
+    <!-- Configurações da senha -->
+    <form class="gerador__opcoes" id="formulario-senha">
+
+      <!-- Tamanho da senha -->
+      <div class="opcoes__tamanho">
+        <label for="tamanho">
+          Tamanho da senha:
+          <output id="valor-tamanho" for="tamanho">12</output>
+        </label>
+        <input type="range" id="tamanho" name="tamanho" min="10" max="25" value="12">
+      </div>
+
+      <!-- Tipos de caracteres -->
+      <fieldset class="opcoes__caracteres">
+        <legend>Incluir na senha</legend>
+
+        <label>
+          <input type="checkbox" id="maiusculas" name="maiusculas" checked>
+          Letras maiúsculas (A-Z)
+        </label>
+
+        <label>
+          <input type="checkbox" id="minusculas" name="minusculas" checked>
+          Letras minúsculas (a-z)
+        </label>
+
+        <label>
+          <input type="checkbox" id="numeros" name="numeros" checked>
+          Números (0-9)
+        </label>
+
+        <label>
+          <input type="checkbox" id="simbolos" name="simbolos">
+          Símbolos (!@#$%)
+        </label>
+      </fieldset>
+
+      <button type="submit" id="botao-gerar">Gerar Senha</button>
+
+    </form>
+
+  </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

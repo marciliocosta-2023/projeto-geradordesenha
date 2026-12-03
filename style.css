@@ -1,0 +1,300 @@
+@charset 'UTF-8';  
+
+/* ==========================================
+   1. VARIÁVEIS (cores, espaçamentos, bordas)
+   ========================================== */
+:root {
+  --cor-fundo: #0f172a;
+  --cor-cartao: #1e293b;
+  --cor-campo: #0b1222;
+  --cor-borda: #334155;
+  --cor-texto: #e2e8f0;
+  --cor-texto-suave: #94a3b8;
+  --cor-destaque: #22c55e;
+  --cor-destaque-hover: #16a34a;
+
+  --raio: 10px;
+  --espaco: 1rem;
+  --fonte: "Segoe UI", Roboto, Arial, sans-serif;
+  --fonte-mono: "Consolas", "Courier New", monospace;
+}
+
+/* ==========================================
+   - MODO CLARO ou ESCURO (tema)
+   ========================================== */
+
+body.tema-claro {
+  --cor-fundo: #f1f5f9;
+  --cor-cartao: #ffffff;
+  --cor-campo: #f8fafc;
+  --cor-borda: #cbd5e1;
+  --cor-texto: #0f172a;
+  --cor-texto-suave: #64748b;
+  --cor-destaque: #16a34a;
+  --cor-destaque-hover: #15803d;
+}
+
+/* ==========================================
+   2. RESET BÁSICO
+   ========================================== */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;  
+  min-height: 100dvh; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--espaco);
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: var(--fonte);
+  line-height: 1.5;
+}
+
+/* ==========================================
+   3. CARTÃO PRINCIPAL
+   ========================================== */
+.gerador {
+  width: 100%;
+  max-width: 420px;
+  padding: calc(var(--espaco) * 2);
+  background-color: var(--cor-cartao);
+  border-radius: var(--raio);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.gerador__cabecalho {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: calc(var(--espaco) * 1.5);
+}
+
+.gerador__cabecalho h1 {
+  font-size: 1.75rem;
+  text-align: center;
+}
+
+#botao-tema {
+  padding: 0.4rem 0.9rem;
+  background-color: var(--cor-campo);
+  color: var(--cor-texto);
+  border: 1px solid var(--cor-borda);
+  border-radius: 999px; /* formato de pílula */
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+#botao-tema:hover {
+  border-color: var(--cor-destaque);
+}
+
+body,
+.gerador {
+  transition: background-color 0.3s, color 0.3s;
+}
+
+body.tema-claro .gerador {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* ==========================================
+   4. RESULTADO (senha + botão copiar)
+   ========================================== */
+.gerador__resultado {
+  margin-bottom: calc(var(--espaco) * 1.5);
+}
+
+.gerador__resultado > label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--cor-texto-suave);
+}
+
+.resultado__campo {
+  display: flex;
+  gap: 0.5rem;
+}
+
+#senha {
+  flex: 1;
+  min-width: 0; /* evita que o input estoure o container */
+  padding: 0.75rem;
+  background-color: var(--cor-campo);
+  color: var(--cor-texto);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  font-family: var(--fonte-mono);
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+}
+
+#senha::placeholder {
+  color: var(--cor-texto-suave);
+  font-family: var(--fonte);
+} 
+
+#botao-copiar {
+  padding: 0 1rem;
+  background-color: transparent;
+  color: var(--cor-destaque);
+  border: 1px solid var(--cor-destaque);
+  border-radius: var(--raio);
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+#botao-copiar:hover {
+  background-color: var(--cor-destaque);
+  color: var(--cor-fundo);
+}
+
+/* ==========================================
+   5. OPÇÕES
+   ========================================== */
+.gerador__opcoes {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--espaco) * 1.5);
+}
+
+/* Tamanho (range) */
+.opcoes__tamanho label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+#valor-tamanho {
+  font-weight: 700;
+  color: var(--cor-destaque);
+}
+
+#tamanho {
+  width: 100%;
+  accent-color: var(--cor-destaque); /* pinta o range com a cor de destaque */
+  cursor: pointer;
+}
+
+/* Checkboxes */
+.opcoes__caracteres {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: var(--espaco);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+}
+
+.opcoes__caracteres legend {
+  padding: 0 0.5rem;
+  font-size: 0.9rem;
+  color: var(--cor-texto-suave);
+}
+
+.opcoes__caracteres label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+}
+
+.opcoes__caracteres input[type="checkbox"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--cor-destaque);
+  cursor: pointer;
+}
+
+/* ==========================================
+   6. BOTÃO GERAR
+   ========================================== */
+#botao-gerar {
+  padding: 0.9rem;
+  background-color: var(--cor-destaque);
+  color: var(--cor-fundo);
+  border: none;
+  border-radius: var(--raio);
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+#botao-gerar:hover {
+  background-color: var(--cor-destaque-hover);
+}
+
+#botao-gerar:active {
+  transform: scale(0.98);
+}
+
+/* ==========================================
+   7. FOCO (navegação por teclado)
+   ========================================== */
+input:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--cor-destaque);
+  outline-offset: 2px;
+}
+
+/* ==========================================
+   8. RESPONSIVIDADE
+   ========================================== */
+@media (max-width: 400px) {
+  .gerador {
+    padding: calc(var(--espaco) * 1.25);
+  }
+
+  .resultado__campo {
+    flex-direction: column;
+  }
+
+  #botao-copiar {
+    padding: 0.6rem;
+  }
+}
+
+@media (max-height: 720px) {
+  .gerador {
+    padding: calc(var(--espaco) * 1.25);
+  }
+
+  .gerador__cabecalho {
+    margin-bottom: var(--espaco);
+  }
+
+  .gerador__cabecalho h1 {
+    font-size: 1.5rem;
+  }
+
+  .gerador__resultado {
+    margin-bottom: var(--espaco);
+  }
+
+  .gerador__opcoes {
+    gap: var(--espaco);
+  }
+
+  .opcoes__caracteres {
+    gap: 0.5rem;
+    padding: 0.75rem var(--espaco);
+  }
+
+  #botao-gerar {
+    padding: 0.75rem;
+  }
+}
